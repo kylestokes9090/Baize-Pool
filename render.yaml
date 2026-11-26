@@ -1,0 +1,15 @@
+# Render.com blueprint (deploy from a GitHub repo containing this folder). Free tiers sleep when idle.
+services:
+  - type: web
+    name: baize-server
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: ./server
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: REAL_MONEY_ENABLED
+        value: "false"
+      - key: LICENCE_AND_PROVIDER_APPROVALS_CONFIRMED
+        value: "false"
